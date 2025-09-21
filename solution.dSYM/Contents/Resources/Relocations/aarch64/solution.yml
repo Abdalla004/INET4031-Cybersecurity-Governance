@@ -1,0 +1,15 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/abdalla/INET /solution'
+relocations:
+  - { offset: 0x26, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x1000033D0, symSize: 0x24C }
+  - { offset: 0x4D, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x1000033D0, symSize: 0x24C }
+  - { offset: 0xD8, size: 0x8, addend: 0x0, symName: _init_seats, symObjAddr: 0x24C, symBinAddr: 0x10000361C, symSize: 0xCC }
+  - { offset: 0x118, size: 0x8, addend: 0x0, symName: _show_empty_count, symObjAddr: 0x318, symBinAddr: 0x1000036E8, symSize: 0xA4 }
+  - { offset: 0x166, size: 0x8, addend: 0x0, symName: _show_empty_list, symObjAddr: 0x3BC, symBinAddr: 0x10000378C, symSize: 0xBC }
+  - { offset: 0x1A6, size: 0x8, addend: 0x0, symName: _show_seat_list, symObjAddr: 0x478, symBinAddr: 0x100003848, symSize: 0xE0 }
+  - { offset: 0x1E6, size: 0x8, addend: 0x0, symName: _assign_seat, symObjAddr: 0x558, symBinAddr: 0x100003928, symSize: 0x1B4 }
+  - { offset: 0x218, size: 0x8, addend: 0x0, symName: _delete_seat, symObjAddr: 0x70C, symBinAddr: 0x100003ADC, symSize: 0x150 }
+  - { offset: 0x24A, size: 0x8, addend: 0x0, symName: _main_menu, symObjAddr: 0x85C, symBinAddr: 0x100003C2C, symSize: 0x4C }
+  - { offset: 0x25F, size: 0x8, addend: 0x0, symName: _second_menu, symObjAddr: 0x8A8, symBinAddr: 0x100003C78, symSize: 0x70 }
+...
