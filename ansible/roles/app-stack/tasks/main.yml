@@ -1,0 +1,7 @@
+- name: Ensure Docker is installed
+  ansible.builtin.command: docker --version
+  changed_when: false
+
+- name: Ensure Docker Compose is available
+  ansible.builtin.command: docker compose version
+  changed_when: false
