@@ -1,0 +1,56 @@
+name: Deploy gate
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  tofu:
+    name: OpenTofu checks
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: week-5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install OpenTofu
+        uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: "1.10.0"
+
+      - name: Check formatting
+        run: tofu fmt -check -recursive
+
+      - name: Initialize OpenTofu
+        run: tofu init -backend=false -input=false
+
+      - name: Validate configuration
+        run: tofu validate
+
+  helm:
+    name: Helm checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add Prometheus Helm repository
+        run: |
+          helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+          helm repo update
+
+      - name: Validate Prometheus chart
+        run: |
+          helm template prometheus prometheus-community/prometheus \
+            --namespace monitoring \
+            --values week-6/prometheus-values.yaml \
+            > /dev/null
