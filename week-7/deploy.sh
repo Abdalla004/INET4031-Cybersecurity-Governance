@@ -43,6 +43,27 @@ fi
 
 log "new commit ${NEW:0:7} on origin/$BRANCH"
 
+if [ "$(git branch --show-current)" != "$BRANCH" ]; then
+  log "SKIPPED: not on branch $BRANCH"
+  exit 0
+fi
+
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  log "SKIPPED: tracked files have uncommitted changes"
+  exit 0
+fi
+
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  log "SKIPPED: tracked working tree is not clean"
+  exit 0
+fi
+
+if ! git merge-base --is-ancestor HEAD "origin/$BRANCH"; then
+  log "SKIPPED: local branch has commits not on origin/$BRANCH"
+  exit 0
+fi
+
+
 RUN_ID="$(gh run list --repo "$(gh repo view --json nameWithOwner -q .nameWithOwner)" \
   --workflow deploy-gate.yml --branch "$BRANCH" --limit 20 \
   --json databaseId,headSha,status,conclusion \
@@ -66,26 +87,6 @@ fi
 
 if [ "$CONCLUSION" != "success" ]; then
   log "BLOCKED: the gate finished as $CONCLUSION"
-  exit 0
-fi
-
-if [ "$(git branch --show-current)" != "$BRANCH" ]; then
-  log "SKIPPED: not on branch $BRANCH"
-  exit 0
-fi
-
-if ! git diff --quiet || ! git diff --cached --quiet; then
-  log "SKIPPED: tracked files have uncommitted changes"
-  exit 0
-fi
-
-if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-  log "SKIPPED: tracked working tree is not clean"
-  exit 0
-fi
-
-if ! git merge-base --is-ancestor HEAD "origin/$BRANCH"; then
-  log "SKIPPED: local branch has commits not on origin/$BRANCH"
   exit 0
 fi
 
