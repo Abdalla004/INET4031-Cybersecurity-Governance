@@ -1,7 +1,10 @@
-name: Deploy gate
+nname: Deploy gate
 
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
 
