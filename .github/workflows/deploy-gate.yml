@@ -1,4 +1,4 @@
-nname: Deploy gate
+name: Deploy gate
 
 on:
   push:

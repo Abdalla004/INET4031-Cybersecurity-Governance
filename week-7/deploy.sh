@@ -92,11 +92,47 @@ fi
 
 git merge --ff-only "origin/$BRANCH"
 
-log "applying OpenTofu configuration"
+log "planning OpenTofu configuration"
 (
   cd week-5
+
   tofu init -input=false
-  tofu apply -auto-approve -input=false
+
+  umask 077
+  PLAN_FILE="$HOME/.inet-week5.tfplan"
+  rm -f "$PLAN_FILE"
+
+  tofu plan -input=false -out="$PLAN_FILE"
+
+  log "reviewing saved OpenTofu plan"
+  tofu show -no-color "$PLAN_FILE"
+
+  DESTRUCTIVE_COUNT="$(tofu show -json "$PLAN_FILE" | python3 -c '
+import json, sys
+plan = json.load(sys.stdin)
+changes = plan.get("resource_changes", [])
+print(sum(
+    1 for item in changes
+    if "delete" in item.get("change", {}).get("actions", [])
+))
+')"
+
+  if [ "$DESTRUCTIVE_COUNT" -gt 0 ]; then
+    log "BLOCKED: plan contains $DESTRUCTIVE_COUNT resource deletion or replacement action(s)"
+    rm -f "$PLAN_FILE"
+    exit 1
+  fi
+
+  read -r -p "No destructive changes detected. Type yes to approve this plan: " APPROVAL
+
+  if [ "$APPROVAL" != "yes" ]; then
+    log "BLOCKED: manual approval was not provided"
+    rm -f "$PLAN_FILE"
+    exit 1
+  fi
+
+  tofu apply -input=false "$PLAN_FILE"
+  rm -f "$PLAN_FILE"
 )
 
 log "applying Prometheus configuration"
