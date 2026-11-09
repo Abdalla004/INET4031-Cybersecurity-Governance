@@ -1,14 +1,12 @@
-# Only web pods can connect to the database.
-resource "kubernetes_network_policy_v1" "db_from_web_only" {
+# Only the web pods and the database exporter may open connections to the database pods.
+resource "kubernetes_network_policy_v1" "db_clients" {
   metadata {
-    name = "db-from-web-only"
+    name = "db-clients"
   }
 
   spec {
     pod_selector {
-      match_labels = {
-        app = "db"
-      }
+      match_labels = { app = "db" }
     }
 
     policy_types = ["Ingress"]
@@ -16,9 +14,13 @@ resource "kubernetes_network_policy_v1" "db_from_web_only" {
     ingress {
       from {
         pod_selector {
-          match_labels = {
-            app = "web"
-          }
+          match_labels = { app = "web" }
+        }
+      }
+
+      from {
+        pod_selector {
+          match_labels = { app = "db-exporter" }
         }
       }
 
