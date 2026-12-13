@@ -1,0 +1,15 @@
+Kubernetes RBAC Authorization Tests
+Date: Sun Dec 13 07:55:09 PM UTC 2026
+Namespace tested: default
+
+IDENTITY 1: default service account
+no
+no
+no
+no
+
+IDENTITY 2: Prometheus service account
+yes
+yes
+no
+no

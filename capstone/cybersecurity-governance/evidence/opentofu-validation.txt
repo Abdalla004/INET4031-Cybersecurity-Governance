@@ -1,0 +1,12 @@
+Week 11 OpenTofu Validation Evidence
+Date: Sun Dec 13 08:36:22 PM UTC 2026
+
+OpenTofu Version:
+OpenTofu v1.13.1
+on linux_arm64
+
+Initialization:
+Successful: tofu -chdir=week-5 init -backend=false
+
+Validation:
+[32m[1mSuccess![0m The configuration is valid.[0m

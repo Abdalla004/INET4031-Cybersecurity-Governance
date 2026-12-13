@@ -1,0 +1,492 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "3"
+    creationTimestamp: "2026-10-12T02:35:03Z"
+    generation: 3
+    labels:
+      app: db
+    name: db
+    namespace: default
+    resourceVersion: "21436"
+    uid: aa808835-281f-4c7e-bbe8-a35288373249
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: db
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        labels:
+          app: db
+      spec:
+        automountServiceAccountToken: true
+        containers:
+        - args:
+          - postgres
+          - -c
+          - shared_preload_libraries=pg_stat_statements
+          env:
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: app-secrets
+                optional: false
+          envFrom:
+          - configMapRef:
+              name: app-config
+              optional: false
+          image: postgres:16
+          imagePullPolicy: IfNotPresent
+          name: postgres
+          ports:
+          - containerPort: 5432
+            protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+              - sh
+              - -c
+              - pg_isready -U $POSTGRES_USER -d $POSTGRES_DB
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/postgresql/data
+            mountPropagation: None
+            name: db-data
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: true
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        shareProcessNamespace: false
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: db-data
+          persistentVolumeClaim:
+            claimName: db-data
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-10-12T02:35:03Z"
+      lastUpdateTime: "2026-11-16T01:39:00Z"
+      message: ReplicaSet "db-69497476bc" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-13T19:31:50Z"
+      lastUpdateTime: "2026-12-13T19:31:50Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 3
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-11-09T03:40:12Z"
+    generation: 1
+    labels:
+      app: db-exporter
+    name: db-exporter
+    namespace: default
+    resourceVersion: "21446"
+    uid: 172eb05f-f80a-4d2a-bfe5-5d5095a1c9db
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: db-exporter
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: db-exporter
+      spec:
+        automountServiceAccountToken: true
+        containers:
+        - env:
+          - name: POSTGRES_DB
+            valueFrom:
+              configMapKeyRef:
+                key: POSTGRES_DB
+                name: app-config
+                optional: false
+          - name: DATA_SOURCE_URI
+            value: db:5432/$(POSTGRES_DB)?sslmode=disable
+          - name: DATA_SOURCE_USER
+            valueFrom:
+              configMapKeyRef:
+                key: POSTGRES_USER
+                name: app-config
+                optional: false
+          - name: DATA_SOURCE_PASS
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: app-secrets
+                optional: false
+          image: quay.io/prometheuscommunity/postgres-exporter:v0.20.1
+          imagePullPolicy: IfNotPresent
+          name: db-exporter
+          ports:
+          - containerPort: 9187
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 9187
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: 100m
+              memory: 128Mi
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+            runAsNonRoot: false
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: true
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          runAsGroup: 65534
+          runAsNonRoot: true
+          runAsUser: 65534
+        shareProcessNamespace: false
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2026-11-09T03:40:12Z"
+      lastUpdateTime: "2026-11-09T03:40:24Z"
+      message: ReplicaSet "db-exporter-5bd684db7b" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-13T19:31:50Z"
+      lastUpdateTime: "2026-12-13T19:31:50Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "6"
+    creationTimestamp: "2026-10-12T02:35:29Z"
+    generation: 11
+    labels:
+      app: web
+    name: web
+    namespace: default
+    resourceVersion: "21527"
+    uid: a243ac38-ec5e-4c76-bbfe-cdb092cbe21d
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: web
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: web
+      spec:
+        automountServiceAccountToken: true
+        containers:
+        - env:
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: POSTGRES_PASSWORD
+                name: app-secrets
+                optional: false
+          - name: FLASK_SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                key: FLASK_SECRET_KEY
+                name: app-secrets
+                optional: false
+          envFrom:
+          - configMapRef:
+              name: app-config
+              optional: false
+          image: docker.io/library/week-4-web:v2
+          imagePullPolicy: IfNotPresent
+          name: web
+          ports:
+          - containerPort: 5000
+            protocol: TCP
+          readinessProbe:
+            exec:
+              command:
+              - python
+              - -c
+              - import urllib.request; urllib.request.urlopen('http://localhost:5000')
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            privileged: false
+            readOnlyRootFilesystem: false
+            runAsNonRoot: false
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        enableServiceLinks: true
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          runAsGroup: 10001
+          runAsNonRoot: true
+          runAsUser: 10001
+        shareProcessNamespace: false
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2026-10-12T02:35:29Z"
+      lastUpdateTime: "2026-11-16T01:54:29Z"
+      message: ReplicaSet "web-7b876d4578" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-13T19:32:14Z"
+      lastUpdateTime: "2026-12-13T19:32:14Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 11
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+    updatedReplicas: 2
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-10-12T02:35:03Z"
+    name: db
+    namespace: default
+    resourceVersion: "1026"
+    uid: 31970a6a-0626-4d60-9c7c-76304b5bca8f
+  spec:
+    clusterIP: 10.43.178.122
+    clusterIPs:
+    - 10.43.178.122
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 5432
+      protocol: TCP
+      targetPort: 5432
+    selector:
+      app: db
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      prometheus.io/port: "9187"
+      prometheus.io/scrape: "true"
+    creationTimestamp: "2026-11-09T03:40:12Z"
+    name: db-exporter
+    namespace: default
+    resourceVersion: "13356"
+    uid: b40d9238-f86c-422c-9783-05a7f2afda63
+  spec:
+    clusterIP: 10.43.164.98
+    clusterIPs:
+    - 10.43.164.98
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 9187
+      protocol: TCP
+      targetPort: 9187
+    selector:
+      app: db-exporter
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-10-12T02:25:00Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "202"
+    uid: eb9fcbd3-7d17-41fc-8101-7f650aea02bb
+  spec:
+    clusterIP: 10.43.0.1
+    clusterIPs:
+    - 10.43.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 6443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-10-12T02:35:03Z"
+    name: web
+    namespace: default
+    resourceVersion: "1021"
+    uid: e25cd082-efcf-41dc-acab-8cd082b7551a
+  spec:
+    clusterIP: 10.43.144.247
+    clusterIPs:
+    - 10.43.144.247
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 5000
+    selector:
+      app: web
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-11-09T03:40:12Z"
+    generation: 1
+    name: db-clients
+    namespace: default
+    resourceVersion: "13353"
+    uid: e65c60d7-dcc5-433c-a63a-6c2a6254fab7
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: web
+      - podSelector:
+          matchLabels:
+            app: db-exporter
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: db
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"db-default-deny","namespace":"default"},"spec":{"ingress":[],"podSelector":{"matchLabels":{"app":"db"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T19:57:06Z"
+    generation: 1
+    name: db-default-deny
+    namespace: default
+    resourceVersion: "22179"
+    uid: 35f2ed42-695a-40a9-86a7-dc17d50d9e7f
+  spec:
+    podSelector:
+      matchLabels:
+        app: db
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

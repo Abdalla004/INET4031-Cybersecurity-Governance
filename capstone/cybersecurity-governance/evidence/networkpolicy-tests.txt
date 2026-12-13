@@ -1,0 +1,32 @@
+Kubernetes NetworkPolicy Connectivity Tests
+
+Namespace: default
+Destination: db service, TCP port 5432
+
+TEST 1: Unauthorized same-namespace source
+Source: netpol-test (app=netpol-test)
+Prediction: BLOCKED
+Actual result: BLOCKED
+Status: PASS
+
+TEST 2: Authorized application source
+Source: web deployment (app=web)
+Prediction: ALLOWED
+Actual result: ALLOWED
+Status: PASS
+
+TEST 3: Unauthorized cross-namespace source
+Source: netpol-cross-test (namespace: netpol-test)
+Destination: db.default.svc.cluster.local:5432
+Prediction: BLOCKED
+Actual result: BLOCKED
+Status: PASS
+
+Policies:
+- db-default-deny: denies ingress by default for app=db pods.
+- db-clients: permits app=web and app=db-exporter on TCP port 5432.
+
+Conclusion:
+Both unauthorized sources were blocked from accessing the database,
+including a pod in a separate namespace. Approved web application
+traffic remained permitted.
