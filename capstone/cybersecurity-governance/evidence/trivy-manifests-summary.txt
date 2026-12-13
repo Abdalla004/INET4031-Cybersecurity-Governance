@@ -1,0 +1,14 @@
+Kubernetes Manifest Security Scan
+
+Scanner: Trivy 0.76.2
+Scan date: December 13, 2026
+
+Configuration checks passed: 61
+Failed checks: 0
+
+Result: No Kubernetes misconfigurations were reported
+in this scan.
+
+Evidence:
+- k8s-manifests-before.yaml
+- trivy-manifests-before.json

@@ -1,0 +1,21 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a270ea-9b3a-7552-9816-1e0a4a8f8080",
+  "CreatedAt": "2026-12-13T19:39:13.082350876Z",
+  "ArtifactName": "capstone/cybersecurity-governance/evidence/k8s-manifests-before.yaml",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "k8s-manifests-before.yaml",
+      "Class": "config",
+      "Type": "kubernetes",
+      "MisconfSummary": {
+        "Successes": 61,
+        "Failures": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+control_id,description,status,evidence_path
+C01,Container image vulnerability scan completed,Pass,evidence/trivy-image-before.json
+C02,Container image HIGH findings reduced from 53 to 50,Pass,evidence/trivy-image-after.json
+C03,No CRITICAL container image findings reported,Pass,evidence/trivy-image-after.json
+C04,Remaining HIGH image vulnerabilities reviewed and documented,Accepted Risk,docs/image-remediation.md
+C05,Kubernetes manifest security scan completed,Pass,evidence/trivy-manifests-before.json
+C06,No manifest misconfiguration failures reported in scanned resources,Pass,evidence/trivy-manifests-summary.txt
+C07,Git history scanned for exposed secrets,Pass,evidence/gitleaks-history.json
+C08,No secrets detected in scanned Git history,Pass,evidence/gitleaks-summary.txt
+C09,Default service account permissions tested,Pass,evidence/rbac-tests.txt
+C10,Prometheus service account permissions tested,Pass,evidence/rbac-tests.txt
+C11,Unauthorized same-namespace database traffic blocked,Pass,evidence/networkpolicy-tests.txt
+C12,Unauthorized cross-namespace database traffic blocked,Pass,evidence/networkpolicy-tests.txt
+C13,Authorized web-to-database traffic preserved,Pass,evidence/networkpolicy-tests.txt
+C14,Kubernetes workload image pull policy configured as Always,Fail,evidence/checkov-terraform-before.json
+C15,Kubernetes workload liveness probe configured,Fail,evidence/checkov-terraform-before.json

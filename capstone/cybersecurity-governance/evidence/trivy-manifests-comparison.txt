@@ -1,0 +1,25 @@
+Kubernetes Manifest Security Scan Comparison
+
+Scanner: Trivy 0.76.2
+Date: December 13, 2026
+
+BEFORE:
+- Configuration checks passed: 61
+- Failed checks: 0
+
+AFTER:
+- Misconfiguration findings: 0
+- Critical: 0
+- High: 0
+- Medium: 0
+- Low: 0
+
+Result:
+No misconfiguration findings were reported in either scan.
+The after scan included the db-default-deny NetworkPolicy.
+
+Evidence:
+- k8s-manifests-before.yaml
+- trivy-manifests-before.json
+- k8s-manifests-after.yaml
+- trivy-manifests-after.json

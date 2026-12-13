@@ -1,0 +1,16 @@
+Environment: Local VirtualBox VM
+Operating System: Ubuntu 26.04.1 LTS
+Architecture: ARM64 (aarch64)
+Kubernetes: k3s v1.36.5+k3s1
+
+Python system version: 3.14.4
+Python security environment: 3.13.18
+uv: 0.13.9
+
+Trivy: 0.76.2
+Gitleaks: 8.30.1
+kube-score: 1.20.0
+Checkov: 3.4.6
+
+jq: 1.8.1
+Git: 2.53.0

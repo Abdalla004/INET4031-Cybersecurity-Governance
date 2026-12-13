@@ -1,0 +1,53 @@
+INET4031 Week 11 Environment Checkpoint
+Date: Sun Dec 13 08:36:55 PM UTC 2026
+
+=== Operating System ===
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+aarch64
+
+=== Kubernetes ===
+Client Version: v1.36.5+k3s1
+Kustomize Version: v5.8.1
+Server Version: v1.36.5+k3s1
+NAME       STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+inet4031   Ready    control-plane   62d   v1.36.5+k3s1   10.0.2.15     <none>        Ubuntu 26.04.1 LTS   7.0.0-38-generic (arm64)   containerd://2.3.4-k3s1.36
+NAMESPACE     NAME                                             READY   STATUS      RESTARTS       AGE
+default       db-69497476bc-dmj6n                              1/1     Running     2 (65m ago)    27d
+default       db-exporter-5bd684db7b-cmqrf                     1/1     Running     3 (65m ago)    34d
+default       web-7b876d4578-p7wpx                             1/1     Running     3 (65m ago)    27d
+default       web-7b876d4578-sjpml                             1/1     Running     5 (65m ago)    27d
+kube-system   coredns-7cfb7bc9c7-59fkg                         1/1     Running     7 (65m ago)    62d
+kube-system   helm-install-traefik-crd-qp5mp                   0/1     Completed   0              62d
+kube-system   helm-install-traefik-pf9sc                       0/1     Completed   2 (62d ago)    62d
+kube-system   local-path-provisioner-77b9867795-n8zz2          1/1     Running     7 (65m ago)    62d
+kube-system   metrics-server-6dc596dfb8-8fb2d                  1/1     Running     7 (65m ago)    62d
+kube-system   svclb-traefik-347ef5b2-hd4c7                     2/2     Running     14 (65m ago)   62d
+kube-system   traefik-7c8544f77-f4hj8                          1/1     Running     7 (65m ago)    62d
+monitoring    prometheus-kube-state-metrics-86f6b846bf-t7wwd   1/1     Running     6 (65m ago)    55d
+monitoring    prometheus-prometheus-node-exporter-rk7sg        1/1     Running     6 (65m ago)    55d
+monitoring    prometheus-server-7c4bdffcc-gx72b                2/2     Running     10 (65m ago)   48d
+
+=== Tool Versions ===
+Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+Version: 0.76.2
+8.30.1
+3.4.6
+kube-score version: 1.20.0, commit: 81371e9f53b633bec69423fc298295bd71bd869a, built: 2025-04-28T16:54:40Z
+OpenTofu v1.13.1
+on linux_arm64
+Python 3.13.18
+uv 0.13.9 (aarch64-unknown-linux-gnu)
+jq-1.8.1
+git version 2.53.0

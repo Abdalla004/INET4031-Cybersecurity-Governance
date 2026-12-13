@@ -1,0 +1,11 @@
+Gitleaks Full Git History Scan
+
+Scanner: Gitleaks 8.30.1
+Commits scanned: 19
+Secrets detected: 0
+
+Result: No secrets or credentials were detected
+in the scanned Git history.
+
+Evidence:
+- gitleaks-history.json
