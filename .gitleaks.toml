@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public GPG signing-key fingerprint embedded in Trivy image metadata"
+condition = "AND"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = ['''7169605F62C751356D054A26A821E680E5FA6305''']
+paths = [
+  '''capstone/cybersecurity-governance/evidence/trivy-image-before\.json$''',
+  '''capstone/cybersecurity-governance/evidence/trivy-image-after\.json$'''
+]

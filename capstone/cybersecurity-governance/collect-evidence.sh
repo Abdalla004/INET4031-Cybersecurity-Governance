@@ -30,12 +30,13 @@ trivy config --format json \
 
 echo "4. Gitleaks full Git history scan"
 gitleaks git "$REPO" \
+  --config "$REPO/.gitleaks.toml" \
   --report-format json \
   --report-path "$OUT/gitleaks-history.json" \
   --redact || echo "Review Gitleaks report."
 
 echo "5. Checkov Terraform scan"
-checkov -f "$REPO/week-5/web.tf" \
+"$HOME/cybersecurity-governance-venv/bin/checkov" -f "$REPO/week-5/web.tf" \
   --output json --soft-fail > "$OUT/checkov-terraform.json"
 
 echo "6. Kubernetes RBAC checks"

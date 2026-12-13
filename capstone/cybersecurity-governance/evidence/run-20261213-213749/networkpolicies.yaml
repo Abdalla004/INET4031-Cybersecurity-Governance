@@ -1,0 +1,49 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    creationTimestamp: "2026-11-09T03:40:12Z"
+    generation: 1
+    name: db-clients
+    namespace: default
+    resourceVersion: "13353"
+    uid: e65c60d7-dcc5-433c-a63a-6c2a6254fab7
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: web
+      - podSelector:
+          matchLabels:
+            app: db-exporter
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: db
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"db-default-deny","namespace":"default"},"spec":{"ingress":[],"podSelector":{"matchLabels":{"app":"db"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T19:57:06Z"
+    generation: 1
+    name: db-default-deny
+    namespace: default
+    resourceVersion: "22179"
+    uid: 35f2ed42-695a-40a9-86a7-dc17d50d9e7f
+  spec:
+    podSelector:
+      matchLabels:
+        app: db
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

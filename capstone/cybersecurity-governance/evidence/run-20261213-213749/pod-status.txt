@@ -1,0 +1,5 @@
+NAME                           READY   STATUS    RESTARTS       AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+db-69497476bc-dmj6n            1/1     Running   2 (126m ago)   27d   10.42.0.106   inet4031   <none>           <none>
+db-exporter-5bd684db7b-cmqrf   1/1     Running   3 (126m ago)   34d   10.42.0.105   inet4031   <none>           <none>
+web-7b876d4578-p7wpx           1/1     Running   3 (126m ago)   27d   10.42.0.104   inet4031   <none>           <none>
+web-7b876d4578-sjpml           1/1     Running   5 (126m ago)   27d   10.42.0.98    inet4031   <none>           <none>

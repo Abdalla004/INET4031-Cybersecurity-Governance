@@ -1,0 +1,13 @@
+Kubernetes RBAC Authorization Tests
+Date: Sun Dec 13 09:38:02 PM UTC 2026
+IDENTITY: system:serviceaccount:default:default
+get pods: no
+list services: no
+get secrets: no
+create pods: no
+
+IDENTITY: system:serviceaccount:monitoring:prometheus-server
+get pods: yes
+list services: yes
+get secrets: no
+create pods: no
